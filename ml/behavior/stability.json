@@ -1,0 +1,34 @@
+{
+  "(0.4, 0.55, 0.7)": {
+    "train": 38264,
+    "validation": 14350,
+    "test_rows": 14349,
+    "threshold": 0.9808964032716313,
+    "rule": "precision_floor",
+    "test": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 9,
+      "tn": 14325,
+      "precision": 1.0,
+      "recall": 0.625,
+      "ap": 0.8824893249428853
+    }
+  },
+  "(0.55, 0.7, 0.85)": {
+    "train": 52614,
+    "validation": 14349,
+    "test_rows": 14349,
+    "threshold": 0.7944650301829097,
+    "rule": "precision_floor",
+    "test": {
+      "tp": 14,
+      "fp": 2,
+      "fn": 25,
+      "tn": 14308,
+      "precision": 0.875,
+      "recall": 0.358974358974359,
+      "ap": 0.47951474881328693
+    }
+  }
+}

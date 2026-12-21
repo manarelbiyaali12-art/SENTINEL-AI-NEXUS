@@ -1,0 +1,152 @@
+[
+  {
+    "name": "RF regularized",
+    "params": {
+      "n_estimators": 30,
+      "max_depth": 8,
+      "min_samples_leaf": 12,
+      "max_features": "sqrt",
+      "class_weight": "balanced_subsample"
+    },
+    "fold_ap": [
+      0.7141000763185522,
+      0.8165530896686004
+    ],
+    "fold_train_ap": [
+      0.9563252978721697,
+      0.940467222217933
+    ],
+    "cv_ap": 0.7653265829935763,
+    "cv_gap": 0.18306967705147503,
+    "warnings": [],
+    "seconds": 6.268995656999778
+  },
+  {
+    "name": "RF moderate",
+    "params": {
+      "n_estimators": 30,
+      "max_depth": 12,
+      "min_samples_leaf": 5,
+      "max_features": "sqrt",
+      "class_weight": "balanced_subsample"
+    },
+    "fold_ap": [
+      0.6798854639466037,
+      0.7927907597084923
+    ],
+    "fold_train_ap": [
+      0.9859148514708768,
+      0.9838981097110926
+    ],
+    "cv_ap": 0.736338111827548,
+    "cv_gap": 0.24856836876343658,
+    "warnings": [],
+    "seconds": 6.530842430000121
+  },
+  {
+    "name": "RF shallow",
+    "params": {
+      "n_estimators": 30,
+      "max_depth": 5,
+      "min_samples_leaf": 20,
+      "max_features": "sqrt",
+      "class_weight": "balanced_subsample"
+    },
+    "fold_ap": [
+      0.6867186837870456,
+      0.791279137967029
+    ],
+    "fold_train_ap": [
+      0.8921550077629199,
+      0.8383101711693923
+    ],
+    "cv_ap": 0.7389989108770373,
+    "cv_gap": 0.12623367858911883,
+    "warnings": [],
+    "seconds": 4.703492476000065
+  },
+  {
+    "name": "HGB",
+    "params": {
+      "max_iter": 60,
+      "max_leaf_nodes": 15,
+      "l2_regularization": 2.0,
+      "early_stopping": false
+    },
+    "fold_ap": [
+      0.7488796817228693,
+      0.8092361875971225
+    ],
+    "fold_train_ap": [
+      0.9971511753079322,
+      0.9905506981343268
+    ],
+    "cv_ap": 0.779057934659996,
+    "cv_gap": 0.2147930020611335,
+    "warnings": [],
+    "seconds": 1.6446293389999482
+  },
+  {
+    "name": "LR",
+    "params": {
+      "C": 0.1,
+      "class_weight": "balanced",
+      "max_iter": 400
+    },
+    "fold_ap": [
+      0.6129172168229714,
+      0.8394051966910412
+    ],
+    "fold_train_ap": [
+      0.6824758890996108,
+      0.6739527088300014
+    ],
+    "cv_ap": 0.7261612067570062,
+    "cv_gap": -0.04794690779220012,
+    "warnings": [],
+    "seconds": 0.44934240600014164
+  },
+  {
+    "name": "MLP",
+    "params": {
+      "hidden_layer_sizes": [
+        32
+      ],
+      "alpha": 0.01,
+      "max_iter": 20,
+      "early_stopping": false,
+      "batch_size": 512
+    },
+    "fold_ap": [
+      0.6959346111998672,
+      0.8096415574595626
+    ],
+    "fold_train_ap": [
+      0.9208595867807421,
+      0.9069353368162602
+    ],
+    "cv_ap": 0.7527880843297149,
+    "cv_gap": 0.16110937746878629,
+    "warnings": [
+      "Stochastic Optimizer: Maximum iterations (20) reached and the optimization hasn't converged yet.",
+      "Stochastic Optimizer: Maximum iterations (20) reached and the optimization hasn't converged yet."
+    ],
+    "seconds": 3.7512973140001122
+  },
+  {
+    "name": "Dummy",
+    "params": {},
+    "fold_ap": [
+      0.0011983927438494256,
+      0.002044028851349764
+    ],
+    "fold_train_ap": [
+      0.0023967573283205077,
+      0.001997305595588696
+    ],
+    "cv_ap": 0.0016212107975995948,
+    "cv_gap": 0.0005758206643550069,
+    "warnings": [],
+    "seconds": 0.051935113000126876
+  }
+]

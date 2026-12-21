@@ -1,0 +1,7 @@
+{
+  "n_estimators": 500,
+  "min_samples_leaf": 3,
+  "max_features": "log2",
+  "max_depth": 8,
+  "class_weight": "balanced_subsample"
+}

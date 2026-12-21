@@ -1,0 +1,10 @@
+* text=auto
+*.bat text eol=crlf
+# Fichiers vérifiés par empreinte SHA-256 ou binaires : aucune conversion
+models/** -text
+apps/api/data/** -text
+reports/** -text
+examples/** -text
+*.joblib binary
+*.cbm binary
+*.gz binary

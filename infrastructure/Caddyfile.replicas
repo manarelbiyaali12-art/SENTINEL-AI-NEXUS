@@ -1,0 +1,13 @@
+{$SENTINEL_DOMAIN} {
+    encode zstd gzip
+    reverse_proxy sentinel:8000 sentinel_b:8000 {
+        lb_policy round_robin
+        fail_duration 15s
+        max_fails 1
+        lb_try_duration 3s
+        health_uri /api/v1/ready
+        health_interval 10s
+        health_timeout 4s
+    }
+}
+

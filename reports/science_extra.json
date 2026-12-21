@@ -1,0 +1,191 @@
+{
+ "protocol": "forêts de 60 arbres, hyperparamètres de rf-1.0.0 (sauf variable étudiée), seul le train sert à l'ajustement",
+ "calibration": {
+  "method": "régression isotonique ajustée sur la validation",
+  "brier_raw_test": 0.000522,
+  "brier_calibrated_test": 0.000424,
+  "brier_raw_validation": 0.000469,
+  "reliability_raw_test": [
+   {
+    "predicted": 0.0001,
+    "observed": 0.0002
+   },
+   {
+    "predicted": 0.0002,
+    "observed": 0.0
+   },
+   {
+    "predicted": 0.0003,
+    "observed": 0.0003
+   },
+   {
+    "predicted": 0.0007,
+    "observed": 0.0
+   },
+   {
+    "predicted": 0.0014,
+    "observed": 0.0
+   },
+   {
+    "predicted": 0.0029,
+    "observed": 0.0001
+   },
+   {
+    "predicted": 0.0071,
+    "observed": 0.0003
+   },
+   {
+    "predicted": 0.0313,
+    "observed": 0.0094
+   }
+  ],
+  "reliability_calibrated_test": [
+   {
+    "predicted": 0.0,
+    "observed": 0.0002
+   },
+   {
+    "predicted": 0.0002,
+    "observed": 0.0001
+   },
+   {
+    "predicted": 0.0003,
+    "observed": 0.0002
+   },
+   {
+    "predicted": 0.0221,
+    "observed": 0.0221
+   }
+  ],
+  "note": "Expérience exploratoire : le score officiel du modèle rf-1.0.0 reste non calibré. Avec 57 fraudes en validation, la calibration est instable."
+ },
+ "learning_curve": [
+  {
+   "fraction": 0.1,
+   "rows": 17023,
+   "frauds": 76,
+   "ap_train": 0.9918,
+   "ap_validation": 0.759
+  },
+  {
+   "fraction": 0.25,
+   "rows": 42558,
+   "frauds": 120,
+   "ap_train": 0.9907,
+   "ap_validation": 0.7467
+  },
+  {
+   "fraction": 0.5,
+   "rows": 85117,
+   "frauds": 204,
+   "ap_train": 0.9903,
+   "ap_validation": 0.7536
+  },
+  {
+   "fraction": 0.75,
+   "rows": 127676,
+   "frauds": 255,
+   "ap_train": 0.9864,
+   "ap_validation": 0.7431
+  },
+  {
+   "fraction": 1.0,
+   "rows": 170235,
+   "frauds": 342,
+   "ap_train": 0.9805,
+   "ap_validation": 0.7526
+  }
+ ],
+ "validation_curves": {
+  "max_depth": [
+   {
+    "value": 3,
+    "ap_train": 0.7361,
+    "ap_validation": 0.7585
+   },
+   {
+    "value": 6,
+    "ap_train": 0.9108,
+    "ap_validation": 0.7656
+   },
+   {
+    "value": 9,
+    "ap_train": 0.9692,
+    "ap_validation": 0.757
+   },
+   {
+    "value": 12,
+    "ap_train": 0.9805,
+    "ap_validation": 0.7526
+   },
+   {
+    "value": 18,
+    "ap_train": 0.9844,
+    "ap_validation": 0.7457
+   }
+  ],
+  "min_samples_leaf": [
+   {
+    "value": 1,
+    "ap_train": 0.9892,
+    "ap_validation": 0.7679
+   },
+   {
+    "value": 3,
+    "ap_train": 0.9865,
+    "ap_validation": 0.7571
+   },
+   {
+    "value": 5,
+    "ap_train": 0.9805,
+    "ap_validation": 0.7526
+   },
+   {
+    "value": 10,
+    "ap_train": 0.9646,
+    "ap_validation": 0.7616
+   },
+   {
+    "value": 25,
+    "ap_train": 0.9392,
+    "ap_validation": 0.7623
+   }
+  ]
+ },
+ "stability": {
+  "runs": [
+   {
+    "seed": 1,
+    "ap_validation": 0.7492,
+    "ap_test": 0.8013
+   },
+   {
+    "seed": 2,
+    "ap_validation": 0.7692,
+    "ap_test": 0.7976
+   },
+   {
+    "seed": 3,
+    "ap_validation": 0.7686,
+    "ap_test": 0.8023
+   },
+   {
+    "seed": 4,
+    "ap_validation": 0.746,
+    "ap_test": 0.8103
+   },
+   {
+    "seed": 5,
+    "ap_validation": 0.756,
+    "ap_test": 0.8072
+   }
+  ],
+  "ap_validation_mean": 0.7578,
+  "ap_validation_std": 0.0096,
+  "ap_test_mean": 0.8037,
+  "ap_test_std": 0.0045,
+  "note": "Sert à mesurer la variabilité due à l'aléa d'entraînement, pas à choisir un modèle."
+ },
+ "bootstrap_limits": "Le bootstrap ré-échantillonne les lignes comme si elles étaient indépendantes ; il ignore la dépendance temporelle et la variance d'entraînement.",
+ "temporal_dependence": "Séparation chronologique : le test est postérieur au train, ce qui limite la fuite, mais deux jours de données ne permettent pas d'étudier la dérive saisonnière."
+}

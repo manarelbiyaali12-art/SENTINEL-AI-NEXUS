@@ -1,0 +1,42 @@
+# Environnements, caches, temporaires
+.venv/
+.venv_sentinel*/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+**/.ipynb_checkpoints/
+*.log
+*.tmp
+*.bak
+.*-launch.lock
+
+# Secrets et données locales
+.env
+.env.*
+*.env
+.secret_key*
+.bank_secret_key*
+*.pem
+*.key
+*.pfx
+*.p12
+*.secret
+*.session
+*.db
+*.db-*
+*.sqlite*
+.sentinel-docker/
+private/
+
+# Données volumineuses et fichiers lourds
+ml/datasets/*.csv
+packages/
+*.whl
+*.zip
+*.parquet
+*.mp4
+*.mov
+cinema/
+candidate_runs/
+models/neural_candidate_*

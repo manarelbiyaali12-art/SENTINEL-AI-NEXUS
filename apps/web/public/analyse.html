@@ -1,0 +1,21 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Analyse CSV · Sentinel AI</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="analyse.css"><script defer src="analyse.js?v=18"></script><link rel="stylesheet" href="/sentinel-motion.css"><script defer src="/sentinel-motion.js?v=18"></script></head>
+<body><header><a href="/command"><img src="/favicon.svg" width="34" alt="">SENTINEL <b>AI</b></a><a href="/command">← Tableau de bord</a></header>
+<main><small>CARTES ULB &nbsp; / &nbsp; ANALYSE PAR LOT</small><h1>Analyser des transactions</h1>
+<p id="status" role="status">Vérification de l’accès…</p>
+<form id="upload" hidden>
+<div class="box">
+<label id="zone" for="file"><svg width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 22V4M9 11l7-7 7 7M4 19v6q0 3 3 3h18q3 0 3-3v-6"/></svg>
+<strong id="filename">Déposer un fichier CSV</strong><span>UTF-8 · 2 Mo · 5 000 transactions max.</span>
+<input type="file" id="file" accept=".csv" required></label>
+<div><h2>Mode d’analyse</h2>
+<label class="choice"><input type="radio" name="mode" checked value="score"> Modèle actif <span>Toutes les lignes du fichier</span></label>
+<label class="choice"><input type="radio" name="mode" value="train"> Entraînement temporaire <span>Class requise · 50 lignes min. · Test sur les 20 % finaux</span></label>
+<button id="run" disabled>Analyser le fichier →</button></div></div>
+<p>V1 à V28 et Amount · Class (0 ou 1) et Time facultatives · Séparateur virgule</p>
+<p>Utilisez uniquement des données ULB anonymisées. Le fichier est transmis au serveur pour le calcul.</p>
+</form>
+<section hidden id="output"><div class="bar"><h2 id="heading"></h2><button class="flat" id="clear">Effacer les résultats</button></div><p id="context"></p><div id="cards"></div><p id="detail"></p>
+<div class="bar"><select aria-label="Filtrer les résultats" id="filter"><option value="all">Toutes les transactions</option><option value="alerts">Alertes</option><option value="missed">Fraudes manquées</option><option value="false">Fausses alertes</option></select><button class="flat" id="export">Exporter le CSV ↓</button></div>
+<table><thead><tr><th>Ligne</th><th>Score</th><th>Décision</th><th>Class</th></tr></thead><tbody></tbody></table>
+<div class="bar"><button class="flat" id="prev">← Précédent</button><span id="page"></span><button class="flat" id="next">Suivant →</button></div></section>
+</main></body></html>

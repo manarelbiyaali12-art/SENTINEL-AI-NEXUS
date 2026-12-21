@@ -1,0 +1,11 @@
+services:
+  sentinel_b:
+    extends:
+      file: compose.production.yml
+      service: sentinel
+    depends_on:
+      sentinel:
+        condition: service_healthy
+  proxy:
+    volumes:
+      - ./infrastructure/Caddyfile.replicas:/etc/caddy/Caddyfile:ro

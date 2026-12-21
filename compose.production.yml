@@ -1,0 +1,48 @@
+# Deployment template, not certified or executed in this environment.
+services:
+  sentinel:
+    build: {context: ., dockerfile: infrastructure/Dockerfile}
+    environment:
+      SENTINEL_ENV: production
+      SENTINEL_SECRET_KEY: ${SENTINEL_SECRET_KEY:?Set a strong random secret}
+      DATABASE_URL: ${DATABASE_URL:?Set postgresql+psycopg:// connection string}
+      CORS_ORIGINS: https://${SENTINEL_DOMAIN:?Set the HTTPS hostname}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/ready', timeout=4)"]
+      interval: 10s
+      timeout: 6s
+      retries: 3
+      start_period: 90s
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: sentinel
+      POSTGRES_DB: sentinel
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set database password}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sentinel -d sentinel"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes: ["pg-data:/var/lib/postgresql/data"]
+  proxy:
+    image: caddy:2-alpine
+    ports: ["80:80", "443:443"]
+    environment:
+      SENTINEL_DOMAIN: ${SENTINEL_DOMAIN:?Set the HTTPS hostname}
+    volumes:
+      - ./infrastructure/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      sentinel:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  pg-data: {}
+  caddy-data: {}
+  caddy-config: {}

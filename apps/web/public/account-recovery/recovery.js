@@ -1,0 +1,3 @@
+'use strict';
+const $=id=>document.getElementById(id);
+$('form').addEventListener('submit',async e=>{e.preventDefault();$('submit').disabled=true;$('notice').textContent='';try{const r=await fetch('/api/v1/auth/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('username').value.trim(),password:$('password').value,recovery:$('recovery').value.trim().toUpperCase()})});if(!r.ok){const d=await r.json().catch(()=>({}));throw Error(d.detail||'Connexion refusée.')}location.replace('/command')}catch(e){$('notice').textContent=e.message}finally{$('password').value='';$('recovery').value='';$('submit').disabled=false}});

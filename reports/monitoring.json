@@ -1,0 +1,302 @@
+{
+ "source": "historical",
+ "note": "Comparaison train -> validation/test sur le jeu historique. Ce n'est pas une surveillance de transactions en production.",
+ "model_version": "rf-1.0.0",
+ "model_sha256": "ddbae01b8f06c42aaa03b7bfe628b57f1208c0558565d973d426d8180f586190",
+ "trained_at": "2026-12-08",
+ "dataset_sha256": "33a178be65174943a07d1736acf5898f6c8e1fa80950dbbe598c17eda968ec59",
+ "dataset_version": "creditcard.csv (ULB, 2013) après suppression des doublons",
+ "hyperparameters": {
+  "min_samples_leaf": 5,
+  "max_features": "sqrt",
+  "max_depth": 12,
+  "class_weight": "balanced_subsample",
+  "n_estimators": 150
+ },
+ "threshold": 0.35,
+ "score_psi": {
+  "validation": 0.0711,
+  "test": 0.0578
+ },
+ "features": [
+  {
+   "feature": "V1",
+   "psi_validation": 1.4003,
+   "psi_test": 1.4633,
+   "level": "drift",
+   "missing": 0.0
+  },
+  {
+   "feature": "V2",
+   "psi_validation": 0.0414,
+   "psi_test": 0.0232,
+   "level": "stable",
+   "missing": 0.0
+  },
+  {
+   "feature": "V3",
+   "psi_validation": 1.0521,
+   "psi_test": 1.0653,
+   "level": "drift",
+   "missing": 0.0
+  },
+  {
+   "feature": "V4",
+   "psi_validation": 0.1452,
+   "psi_test": 0.1923,
+   "level": "moderate",
+   "missing": 0.0
+  },
+  {
+   "feature": "V5",
+   "psi_validation": 0.2098,
+   "psi_test": 0.2142,
+   "level": "moderate",
+   "missing": 0.0
+  },
+  {
+   "feature": "V6",
+   "psi_validation": 0.0604,
+   "psi_test": 0.0805,
+   "level": "stable",
+   "missing": 0.0
+  },
+  {
+   "feature": "V7",
+   "psi_validation": 0.108,
+   "psi_test": 0.1008,
+   "level": "moderate",
+   "missing": 0.0
+  },
+  {
+   "feature": "V8",
+   "psi_validation": 0.0861,
+   "psi_test": 0.06,
+   "level": "stable",
+   "missing": 0.0
+  },
+  {
+   "feature": "V9",
+   "psi_validation": 0.0543,
+   "psi_test": 0.0814,
+   "level": "stable",
+   "missing": 0.0
+  },
+  {
+   "feature": "V10",
+   "psi_validation": 0.0672,
+   "psi_test": 0.0474,
+   "level": "stable",
+   "missing": 0.0
+  },
+  {
+   "feature": "V11",
+   "psi_validation": 0.4257,
+   "psi_test": 0.4458,
+   "level": "drift",
+   "missing": 0.0
+  },
+  {
+   "feature": "V12",
+   "psi_validation": 0.2621,
+   "psi_test": 0.2988,
+   "level": "drift",
+   "missing": 0.0
+  },
+  {
+   "feature": "V13",
+   "psi_validation": 0.0714,
+   "psi_test": 0.0585,
+   "level": "stable",
+   "missing": 0.0
+  },
+  {
+   "feature": "V14",
+   "psi_validation": 0.0963,
+   "psi_test": 0.1129,
+   "level": "moderate",
+   "missing": 0.0
+  },
+  {
+   "feature": "V15",
+   "psi_validation": 0.2591,
+   "psi_test": 0.2806,
+   "level": "drift",
+   "missing": 0.0
+  },
+  {
+   "feature": "V16",
+   "psi_validation": 0.0083,
+   "psi_test": 0.0091,
+   "level": "stable",
+   "missing": 0.0
+  },
+  {
+   "feature": "V17",
+   "psi_validation": 0.0453,
+   "psi_test": 0.0547,
+   "level": "stable",
+   "missing": 0.0
+  },
+  {
+   "feature": "V18",
+   "psi_validation": 0.0308,
+   "psi_test": 0.0337,
+   "level": "stable",
+   "missing": 0.0
+  },
+  {
+   "feature": "V19",
+   "psi_validation": 0.0124,
+   "psi_test": 0.0339,
+   "level": "stable",
+   "missing": 0.0
+  },
+  {
+   "feature": "V20",
+   "psi_validation": 0.0715,
+   "psi_test": 0.0723,
+   "level": "stable",
+   "missing": 0.0
+  },
+  {
+   "feature": "V21",
+   "psi_validation": 0.1626,
+   "psi_test": 0.1372,
+   "level": "moderate",
+   "missing": 0.0
+  },
+  {
+   "feature": "V22",
+   "psi_validation": 0.2515,
+   "psi_test": 0.2266,
+   "level": "drift",
+   "missing": 0.0
+  },
+  {
+   "feature": "V23",
+   "psi_validation": 0.1497,
+   "psi_test": 0.1786,
+   "level": "moderate",
+   "missing": 0.0
+  },
+  {
+   "feature": "V24",
+   "psi_validation": 0.1545,
+   "psi_test": 0.1671,
+   "level": "moderate",
+   "missing": 0.0
+  },
+  {
+   "feature": "V25",
+   "psi_validation": 0.2796,
+   "psi_test": 0.3629,
+   "level": "drift",
+   "missing": 0.0
+  },
+  {
+   "feature": "V26",
+   "psi_validation": 0.1306,
+   "psi_test": 0.1698,
+   "level": "moderate",
+   "missing": 0.0
+  },
+  {
+   "feature": "V27",
+   "psi_validation": 0.0518,
+   "psi_test": 0.055,
+   "level": "stable",
+   "missing": 0.0
+  },
+  {
+   "feature": "V28",
+   "psi_validation": 0.7286,
+   "psi_test": 0.7182,
+   "level": "drift",
+   "missing": 0.0
+  },
+  {
+   "feature": "Amount",
+   "psi_validation": 0.0135,
+   "psi_test": 0.0081,
+   "level": "stable",
+   "missing": 0.0
+  }
+ ],
+ "quality": {
+  "rows_raw": 284807,
+  "rows_clean": 283726,
+  "duplicates_removed": 1081,
+  "missing_cells": 0,
+  "negative_amounts": 0
+ },
+ "score_histogram": {
+  "train": [
+   168588,
+   949,
+   218,
+   50,
+   14,
+   4,
+   13,
+   9,
+   2,
+   6,
+   4,
+   11,
+   29,
+   18,
+   6,
+   12,
+   11,
+   20,
+   33,
+   238
+  ],
+  "validation": [
+   56130,
+   413,
+   83,
+   38,
+   13,
+   14,
+   6,
+   2,
+   2,
+   1,
+   0,
+   2,
+   1,
+   1,
+   3,
+   6,
+   2,
+   8,
+   9,
+   11
+  ],
+  "test": [
+   56213,
+   311,
+   92,
+   37,
+   12,
+   12,
+   4,
+   0,
+   1,
+   3,
+   2,
+   4,
+   6,
+   2,
+   6,
+   5,
+   2,
+   4,
+   6,
+   24
+  ]
+ },
+ "supervised_note": "Les performances supervisées ne peuvent être recalculées sur de nouvelles transactions qu'une fois leurs labels connus."
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinel AI 7 — Paiements mobiles</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<link rel="stylesheet" href="/sentinel-motion.css?v=10"><script defer src="/sentinel-motion.js?v=18"></script></head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="/command"><img src="/favicon.svg" alt="" width="26">SENTINEL <em>AI</em> <small>7.0</small></a>
+<nav><a href="/command">Cartes ULB</a><a href="#replay" id="navReplay">Paiements Xente</a><a href="#monitor" id="navMonitor">Suivi du modèle</a></nav>
+<button id="logout">Déconnexion</button></div></header>
+<main class="wrap">
+<div class="heading"><div><div class="eyebrow">CATBOOST &nbsp; / &nbsp; MOBILE MONEY &nbsp; / &nbsp; OUGANDA</div>
+<h1 id="title">Comportement des clients</h1></div>
+<div class="period">Historique du 1 au 13 février 2019<br>Heure UTC et montants en UGX</div></div>
+<p id="status" role="status">Chargement des résultats…</p>
+<section id="metrics" hidden></section>
+<div id="replay" hidden>
+<div class="toolbar"><div class="filters" aria-label="Filtrer les transactions">
+<button data-mode="alerts">Alertes</button><button data-mode="all">Tout</button><button data-mode="missed">Fraudes manquées</button><button data-mode="false">Fausses alertes</button>
+</div>
+<form id="find"><input type="number" min="1" max="100000" id="profile" aria-label="Numéro du profil" placeholder="N° profil"><button>Filtrer</button></form>
+<button id="play" class="action">▶ Rejouer</button></div>
+<div class="columns">
+<section class="panel ledger"><div class="line"><h2>Transactions</h2><span class="muted" id="total"></span></div>
+<div class="grid labels"><span>DATE UTC</span><span>PROFIL</span><span>MONTANT</span><span>SCORE</span><span>RÉSULTAT</span></div>
+<div id="rows"></div>
+<div class="line pager"><button id="prev">← Précédent</button><span id="position"></span><button id="next">Suivant →</button></div>
+</section>
+<section class="panel" id="detail">
+<div class="line"><h2 id="who"></h2><span class="muted" id="ref"></span></div>
+<div class="score"><strong id="risk"></strong><div id="decision"></div></div>
+<div id="track"><div id="fill"></div><span id="mark"></span></div>
+<div class="line muted"><span id="truth"></span><span id="threshold"></span></div>
+<div id="features"></div>
+<form id="simulate" hidden><label for="amount">Tester un autre montant en UGX</label>
+<div class="inputgroup"><input type="number" required min="1" max="1000000000" step="1" id="amount"><button class="action">Recalculer</button><button type="button" id="restore">Annuler</button></div>
+<p id="what" aria-live="polite"></p></form>
+<details id="explain" hidden><summary>Influence des variables SHAP</summary><div id="effects"></div><p>SHAP · Logit</p></details>
+<details open><summary>Historique du profil</summary><p>Jusqu’à 10 opérations précédentes de la période affichée.</p><div id="past"></div></details>
+</section></div>
+<p>Rejeu historique · Profils pseudonymisés</p></div>
+<div id="monitor" hidden>
+<div class="columns"><section class="panel"><h2>Détections par jour</h2>
+<div class="day labels"><span>FÉV.</span><span>FRAUDES</span><span>TROUVÉES</span><span>FAUSSES</span></div><div id="daily"></div></section>
+<div><section class="panel"><h2>Stabilité temporelle</h2><p>3 périodes · 9 profils frauduleux sur la dernière</p>
+<div class="window labels"><span>PÉRIODE</span><span>RAPPEL</span><span>PRÉCISION</span></div><div id="periods"></div></section>
+<section class="panel"><h2>Dérive des données</h2><p>Seuil de surveillance du PSI · 0,25</p><div id="drift"></div></section></div></div>
+<p>Données historiques · Hors production</p></div>
+</main></body></html>

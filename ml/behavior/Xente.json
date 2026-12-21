@@ -1,0 +1,70 @@
+{
+  "rows": [
+    66963,
+    14349,
+    14350
+  ],
+  "frauds": [
+    104,
+    39,
+    50
+  ],
+  "groups": 3742,
+  "baseline": {
+    "threshold": 0.08128119525483118,
+    "rule": "precision_floor",
+    "validation": {
+      "tp": 17,
+      "fp": 3,
+      "fn": 22,
+      "tn": 14307,
+      "precision": 0.85,
+      "recall": 0.4358974358974359,
+      "ap": 0.6035949190823766
+    },
+    "test": {
+      "tp": 40,
+      "fp": 2,
+      "fn": 10,
+      "tn": 14298,
+      "precision": 0.9523809523809523,
+      "recall": 0.8,
+      "ap": 0.9766693404634581
+    }
+  },
+  "behavior": {
+    "threshold": 0.20651361849694455,
+    "rule": "precision_floor",
+    "validation": {
+      "tp": 17,
+      "fp": 0,
+      "fn": 22,
+      "tn": 14310,
+      "precision": 1.0,
+      "recall": 0.4358974358974359,
+      "ap": 0.549482337115747
+    },
+    "test": {
+      "tp": 48,
+      "fp": 4,
+      "fn": 2,
+      "tn": 14296,
+      "precision": 0.9230769230769231,
+      "recall": 0.96,
+      "ap": 0.9809514485873192
+    }
+  },
+  "user_id_fraud_groups": 9,
+  "ChannelId_fraud_groups": 1,
+  "ProductCategory_fraud_groups": 3,
+  "largest_fraud_group": 17,
+  "users_not_in_training": {
+    "tp": 39,
+    "fp": 4,
+    "fn": 2,
+    "tn": 5286,
+    "precision": 0.9069767441860465,
+    "recall": 0.9512195121951219,
+    "ap": 0.9712327214017561
+  }
+}

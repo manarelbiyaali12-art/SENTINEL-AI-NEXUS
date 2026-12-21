@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Optimisation de la détection · Sentinel AI</title><link rel="stylesheet" href="comparison.css"><link rel="stylesheet" href="study.css?v=91"><script defer src="study.js?v=91"></script><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=10"><link rel="stylesheet" href="/sentinel-motion.css?v=11"><script defer src="/sentinel-motion.js?v=18"></script></head>
+<body><header><strong><img class="sentinel-mark" width="30" height="30" src="/favicon.svg" alt="">SENTINEL <em>AI</em></strong><a href="/operations/comparison.html">← Comparaison</a></header>
+<main><small>RANDOM FOREST &nbsp; / &nbsp; AUDIT HISTORIQUE</small>
+<h1>Optimisation de la détection</h1>
+<p id="status" role="status">Chargement de l’audit…</p>
+<div id="results" hidden>
+<nav><a href="#seuil">Simuler le seuil</a><a href="#shap">Explorer un cas</a><a href="#models">Comparer les modèles</a></nav>
+<section id="seuil"><h2>Simulation du seuil</h2>
+<div class="pair"><label for="threshold">Seuil de décision &nbsp; <output id="value"></output></label><button id="reset">Rétablir 0,35</button></div>
+<input type="range" id="threshold" min="0" max="1000" value="350" aria-label="Seuil de décision en millièmes">
+<div class="metrics" id="counts" aria-live="polite"></div>
+<div id="mix" aria-hidden="true"><i></i></div><p id="impact"></p>
+<p class="note">Simulation historique · Seuil actif inchangé</p></section>
+<section id="shap"><h2>Analyse des contributions</h2>
+<label for="case">Fraude manquée au seuil de 0,35 </label><select id="case"></select>
+<p id="explanation"></p>
+<div id="bars"></div>
+<p class="note">SHAP · 6 principales contributions</p>
+</section>
+<section id="models"><small>TEST DISTINCT &nbsp; / &nbsp; DONNÉES DÉDOUBLONNÉES</small>
+<h2>Comparaison des détections</h2>
+<p id="method"></p>
+<div id="modelsList"></div></section></div>
+</main></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comparatif des modèles · Sentinel AI</title>
+<link rel="stylesheet" href="comparison.css"><script defer src="comparison.js?v=11"></script><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=10"><link rel="stylesheet" href="/sentinel-motion.css?v=11"><script defer src="/sentinel-motion.js?v=18"></script></head>
+<body class="lab"><header><strong><img class="sentinel-mark" width="30" height="30" src="/favicon.svg" alt="">SENTINEL <em>AI</em></strong><div class="pair"><a href="/data">Données ULB</a><a href="/operations/index.html">Opérations</a></div></header>
+<main>
+<div class="labhead"><div><small>ÉVALUATION HISTORIQUE &nbsp; / &nbsp; CARTES ULB</small>
+<h1>Comparer les modèles</h1><p id="cohort" role="status">Chargement…</p></div>
+<a id="audit-link" href="/operations/study.html">Explorer les fraudes manquées →</a></div>
+<section hidden id="panel">
+<div class="bench">
+<div class="toolbar"><h2>Performance sur le test</h2>
+<label>Classer par <select id="sort"><option value="recall">Rappel</option><option value="precision">Précision</option><option value="ap">Average precision</option><option value="f2">Score F2</option></select></label></div>
+<div id="ranking"></div>
+<label class="reference"><input id="reference" type="checkbox"> Appliquer le seuil de 0,35 à la forêt réentraînée</label>
+</div>
+<div class="expense">
+<div><small>SIMULATION</small><h2>Coût des erreurs</h2>
+<div class="fields"><label>Fraude manquée (DH)<input id="loss" type="number" min="0" max="1000000" value="500"></label><label>Fausse alerte (DH)<input id="review" type="number" min="0" max="1000000" value="20"></label></div>
+<button type="button" id="defaults">Rétablir les montants</button></div>
+<div id="costs" aria-live="polite"></div>
+</div>
+</section></main></body></html>

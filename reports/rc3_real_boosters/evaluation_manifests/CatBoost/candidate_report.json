@@ -1,0 +1,32 @@
+{
+  "fixture_only": false,
+  "dataset_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+  "model_sha256": "46d5be365716df36d18da6e523c509358c1afd3ea8fdd8122e716e0eb3ddec5b",
+  "parts": [
+    {
+      "first": 0.0,
+      "last": 120392.0,
+      "rows": 165612,
+      "frauds": 342
+    },
+    {
+      "first": 120393.0,
+      "last": 132905.0,
+      "rows": 27930,
+      "frauds": 24
+    },
+    {
+      "first": 132906.0,
+      "last": 145233.0,
+      "rows": 27635,
+      "frauds": 33
+    },
+    {
+      "first": 145234.0,
+      "last": 172792.0,
+      "rows": 54486,
+      "frauds": 74
+    }
+  ],
+  "status": "Retrospective validation on supplied historical ULB-format CSV; not independent external validation; reserved final block not scored"
+}

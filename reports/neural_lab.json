@@ -1,0 +1,124 @@
+{
+ "protocol": "normalisation apprise sur le train ; architecture et seuil choisis sur la validation ; test = mesure finale ; même séparation chronologique que le Random Forest",
+ "rows": [
+  {
+   "model": "Random Forest (rf-1.0.0, officiel)",
+   "kind": "arbres",
+   "ap_validation": 0.7605,
+   "ap_test": 0.806,
+   "roc_auc_test": 0.9455,
+   "threshold_from_validation": 0.35,
+   "tp": 56,
+   "fp": 9,
+   "fn": 18,
+   "precision": 0.8615,
+   "recall": 0.7568
+  },
+  {
+   "model": "MLP [64, 32] alpha=0.01",
+   "kind": "supervisé",
+   "ap_validation": 0.7226,
+   "ap_test": 0.8042,
+   "roc_auc_test": 0.9613,
+   "threshold_from_validation": 0.384549,
+   "tp": 59,
+   "fp": 25,
+   "fn": 15,
+   "precision": 0.7024,
+   "recall": 0.7973
+  },
+  {
+   "model": "Autoencodeur [24, 12, 24]",
+   "kind": "non supervisé",
+   "ap_validation": 0.1228,
+   "ap_test": 0.2497,
+   "roc_auc_test": 0.9516,
+   "threshold_from_validation": 2.876044,
+   "tp": 47,
+   "fp": 98,
+   "fn": 27,
+   "precision": 0.3241,
+   "recall": 0.6351
+  }
+ ],
+ "mlp_trials": [
+  {
+   "hidden": [
+    32
+   ],
+   "alpha": 0.0001,
+   "ap_validation": 0.7094,
+   "epochs": 30,
+   "seconds": 5.9
+  },
+  {
+   "hidden": [
+    32
+   ],
+   "alpha": 0.01,
+   "ap_validation": 0.7179,
+   "epochs": 23,
+   "seconds": 4.6
+  },
+  {
+   "hidden": [
+    64,
+    32
+   ],
+   "alpha": 0.0001,
+   "ap_validation": 0.6917,
+   "epochs": 19,
+   "seconds": 7.2
+  },
+  {
+   "hidden": [
+    64,
+    32
+   ],
+   "alpha": 0.01,
+   "ap_validation": 0.7226,
+   "epochs": 19,
+   "seconds": 7.0
+  },
+  {
+   "hidden": [
+    128,
+    64
+   ],
+   "alpha": 0.0001,
+   "ap_validation": 0.6931,
+   "epochs": 12,
+   "seconds": 9.1
+  },
+  {
+   "hidden": [
+    128,
+    64
+   ],
+   "alpha": 0.01,
+   "ap_validation": 0.7163,
+   "epochs": 14,
+   "seconds": 10.7
+  }
+ ],
+ "autoencoder_trials": [
+  {
+   "hidden": [
+    16,
+    8,
+    16
+   ],
+   "ap_validation": 0.0542
+  },
+  {
+   "hidden": [
+    24,
+    12,
+    24
+   ],
+   "ap_validation": 0.1228
+  }
+ ],
+ "regularization": "alpha (L2) et arrêt anticipé sur 10 % du train ; fraudes du train sur-échantillonnées ×20 pour le MLP",
+ "note": "Résultats réels, publiés même s'ils sont inférieurs au Random Forest. Le Random Forest reste le modèle principal du prototype SENTINEL AI. Pas de LSTM, Transformer ou GNN : les données (deux jours, variables PCA indépendantes) ne les justifient pas."
+}

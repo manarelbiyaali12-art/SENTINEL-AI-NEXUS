@@ -1,0 +1,1 @@
+.access{max-width:640px;margin:6vh auto}.access h1{font-size:clamp(36px,5vw,64px)}.access form{display:grid;gap:12px;margin:24px 0}.access input{width:100%;min-height:44px}.access button{min-height:44px}.access #notice{min-height:24px;color:var(--red)}

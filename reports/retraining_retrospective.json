@@ -1,0 +1,282 @@
+{
+  "raw_rows": 284807,
+  "raw_frauds": 492,
+  "clean_rows": 283726,
+  "clean_frauds": 473,
+  "sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+  "splits": {
+    "train": {
+      "rows": 170235,
+      "frauds": 342,
+      "first": 0.0,
+      "last": 120392.0
+    },
+    "validation": {
+      "rows": 56745,
+      "frauds": 57,
+      "first": 120393.0,
+      "last": 145233.0
+    },
+    "test": {
+      "rows": 56746,
+      "frauds": 74,
+      "first": 145234.0,
+      "last": 172792.0
+    }
+  },
+  "feature_hash_overlap": {
+    "train_validation": 274,
+    "train_test": 312,
+    "validation_test": 871
+  },
+  "trials": [
+    {
+      "name": "RF regularized",
+      "params": {
+        "n_estimators": 30,
+        "max_depth": 8,
+        "min_samples_leaf": 12,
+        "max_features": "sqrt",
+        "class_weight": "balanced_subsample"
+      },
+      "fold_ap": [
+        0.7141000763185522,
+        0.8165530896686004
+      ],
+      "fold_train_ap": [
+        0.9563252978721697,
+        0.940467222217933
+      ],
+      "cv_ap": 0.7653265829935763,
+      "cv_gap": 0.18306967705147503,
+      "warnings": [],
+      "seconds": 6.268995656999778
+    },
+    {
+      "name": "RF moderate",
+      "params": {
+        "n_estimators": 30,
+        "max_depth": 12,
+        "min_samples_leaf": 5,
+        "max_features": "sqrt",
+        "class_weight": "balanced_subsample"
+      },
+      "fold_ap": [
+        0.6798854639466037,
+        0.7927907597084923
+      ],
+      "fold_train_ap": [
+        0.9859148514708768,
+        0.9838981097110926
+      ],
+      "cv_ap": 0.736338111827548,
+      "cv_gap": 0.24856836876343658,
+      "warnings": [],
+      "seconds": 6.530842430000121
+    },
+    {
+      "name": "RF shallow",
+      "params": {
+        "n_estimators": 30,
+        "max_depth": 5,
+        "min_samples_leaf": 20,
+        "max_features": "sqrt",
+        "class_weight": "balanced_subsample"
+      },
+      "fold_ap": [
+        0.6867186837870456,
+        0.791279137967029
+      ],
+      "fold_train_ap": [
+        0.8921550077629199,
+        0.8383101711693923
+      ],
+      "cv_ap": 0.7389989108770373,
+      "cv_gap": 0.12623367858911883,
+      "warnings": [],
+      "seconds": 4.703492476000065
+    },
+    {
+      "name": "HGB",
+      "params": {
+        "max_iter": 60,
+        "max_leaf_nodes": 15,
+        "l2_regularization": 2.0,
+        "early_stopping": false
+      },
+      "fold_ap": [
+        0.7488796817228693,
+        0.8092361875971225
+      ],
+      "fold_train_ap": [
+        0.9971511753079322,
+        0.9905506981343268
+      ],
+      "cv_ap": 0.779057934659996,
+      "cv_gap": 0.2147930020611335,
+      "warnings": [],
+      "seconds": 1.6446293389999482
+    },
+    {
+      "name": "LR",
+      "params": {
+        "C": 0.1,
+        "class_weight": "balanced",
+        "max_iter": 400
+      },
+      "fold_ap": [
+        0.6129172168229714,
+        0.8394051966910412
+      ],
+      "fold_train_ap": [
+        0.6824758890996108,
+        0.6739527088300014
+      ],
+      "cv_ap": 0.7261612067570062,
+      "cv_gap": -0.04794690779220012,
+      "warnings": [],
+      "seconds": 0.44934240600014164
+    },
+    {
+      "name": "MLP",
+      "params": {
+        "hidden_layer_sizes": [
+          32
+        ],
+        "alpha": 0.01,
+        "max_iter": 20,
+        "early_stopping": false,
+        "batch_size": 512
+      },
+      "fold_ap": [
+        0.6959346111998672,
+        0.8096415574595626
+      ],
+      "fold_train_ap": [
+        0.9208595867807421,
+        0.9069353368162602
+      ],
+      "cv_ap": 0.7527880843297149,
+      "cv_gap": 0.16110937746878629,
+      "warnings": [
+        "Stochastic Optimizer: Maximum iterations (20) reached and the optimization hasn't converged yet.",
+        "Stochastic Optimizer: Maximum iterations (20) reached and the optimization hasn't converged yet."
+      ],
+      "seconds": 3.7512973140001122
+    },
+    {
+      "name": "Dummy",
+      "params": {},
+      "fold_ap": [
+        0.0011983927438494256,
+        0.002044028851349764
+      ],
+      "fold_train_ap": [
+        0.0023967573283205077,
+        0.001997305595588696
+      ],
+      "cv_ap": 0.0016212107975995948,
+      "cv_gap": 0.0005758206643550069,
+      "warnings": [],
+      "seconds": 0.051935113000126876
+    }
+  ],
+  "chosen": {
+    "name": "RF regularized",
+    "params": {
+      "n_estimators": 30,
+      "max_depth": 8,
+      "min_samples_leaf": 12,
+      "max_features": "sqrt",
+      "class_weight": "balanced_subsample"
+    },
+    "fold_ap": [
+      0.7141000763185522,
+      0.8165530896686004
+    ],
+    "fold_train_ap": [
+      0.9563252978721697,
+      0.940467222217933
+    ],
+    "cv_ap": 0.7653265829935763,
+    "cv_gap": 0.18306967705147503,
+    "warnings": [],
+    "seconds": 6.268995656999778
+  },
+  "final_params": {
+    "n_estimators": 150,
+    "max_depth": 8,
+    "min_samples_leaf": 12,
+    "max_features": "sqrt",
+    "class_weight": "balanced_subsample"
+  },
+  "train_ap": 0.9422081967408357,
+  "validation": {
+    "average_precision": 0.757684276616351,
+    "roc_auc": 0.979780676995905,
+    "brier": 0.0019628046874889636,
+    "tp": 42,
+    "fp": 4,
+    "tn": 56684,
+    "fn": 15,
+    "threshold": 0.58,
+    "precision": 0.9130434782608695,
+    "recall": 0.7368421052631579,
+    "f1": 0.8155339805825242,
+    "accuracy": 0.9996651687373337,
+    "specificity": 0.9999294383290996,
+    "fpr": 7.056167090036692e-05,
+    "alerts": 46
+  },
+  "test": {
+    "average_precision": 0.7931348064550678,
+    "roc_auc": 0.9829243813618813,
+    "brier": 0.0018879066129285622,
+    "tp": 55,
+    "fp": 9,
+    "tn": 56663,
+    "fn": 19,
+    "threshold": 0.58,
+    "precision": 0.859375,
+    "recall": 0.7432432432432432,
+    "f1": 0.7971014492753623,
+    "accuracy": 0.9995065731505305,
+    "specificity": 0.9998411914172783,
+    "fpr": 0.0001588085827216262,
+    "alerts": 64
+  },
+  "historical_test": {
+    "average_precision": 0.8060406838675928,
+    "roc_auc": 0.9454983728081554,
+    "brier": 0.000521717009256158,
+    "tp": 56,
+    "fp": 9,
+    "tn": 56663,
+    "fn": 18,
+    "threshold": 0.35,
+    "precision": 0.8615384615384616,
+    "recall": 0.7567567567567568,
+    "f1": 0.8057553956834532,
+    "accuracy": 0.9995241955380115,
+    "specificity": 0.9998411914172783,
+    "fpr": 0.0001588085827216262,
+    "alerts": 65
+  },
+  "paired_ap_delta_ci95": {
+    "difference": -0.012905877412524913,
+    "low": -0.028850589078043387,
+    "high": 0.003248127419420597
+  },
+  "test_ap_interval": [
+    0.7014533583285217,
+    0.8718472674368402
+  ],
+  "fit_seconds": 25.933000920999802,
+  "duration_s": 55.349796341,
+  "sklearn": "1.8.0",
+  "status": "Retrospective same-dataset benchmark; not an independent external validation; not auto-promoted.",
+  "model_sha256": "a9f0b612046a0117694a327c0d941bb95934d1730f1afcd6cb305283c19f938d",
+  "reference_archive_sha256": "33a178be65174943a07d1736acf5898f6c8e1fa80950dbbe598c17eda968ec59",
+  "reference_csv_byte_match": false,
+  "promotion": "Not promoted; baseline has higher retrospective AP and fewer false alerts; no independent cohort."
+}

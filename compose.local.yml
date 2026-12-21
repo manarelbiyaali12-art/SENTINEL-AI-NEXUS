@@ -1,0 +1,67 @@
+# Dedicated, loopback-only Docker deployment. Not a public production profile.
+name: sentinel-nexus-v9
+x-api-environment: &api-environment
+  SENTINEL_ENV: banking
+  SENTINEL_SECRET_KEY: ${SENTINEL_SECRET_KEY:?Run 07_DOCKER_LANCER.bat}
+  DATABASE_URL: postgresql+psycopg://sentinel:${POSTGRES_PASSWORD:?Run 07_DOCKER_LANCER.bat}@db:5432/sentinel
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: sentinel
+      POSTGRES_USER: sentinel
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run 07_DOCKER_LANCER.bat}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sentinel -d sentinel"]
+      interval: 4s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+  sentinel:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile
+    image: sentinel-nexus-local:9.0
+    environment: *api-environment
+    ports:
+      - "127.0.0.1:8002:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,urllib.request; assert json.load(urllib.request.urlopen('http://127.0.0.1:8000/api/v1/ready',timeout=8))['status']=='ready'"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 60s
+    restart: unless-stopped
+  migration:
+    profiles: ["migration"]
+    image: sentinel-nexus-local:9.0
+    environment: *api-environment
+    volumes:
+      - ./.sentinel-docker/source.sqlite3:/migration/source.sqlite3:ro
+    command: ["python", "-m", "scripts.migrate_sqlite_postgres", "/migration/source.sqlite3"]
+    depends_on:
+      db:
+        condition: service_healthy
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@sentinel.example.com
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:?Run 07_DOCKER_LANCER.bat}
+      PGADMIN_CONFIG_SERVER_MODE: "True"
+    ports:
+      - "127.0.0.1:5052:80"
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+      - ./infrastructure/pgadmin-servers.json:/pgadmin4/servers.json:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  postgres-data:
+  pgadmin-data:
